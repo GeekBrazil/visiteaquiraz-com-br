@@ -8,6 +8,7 @@ import NumerosOficiais from "@/components/NumerosOficiais";
 import CalculadoraViagemAquiraz from "@/components/CalculadoraViagemAquiraz";
 import Clima from "@/components/Clima";
 import Newsletter from "@/components/Newsletter";
+import SecaoComercioLocal from "@/components/SecaoComercioLocal";
 import { DESTINOS, EXPERIENCIAS, PRATICO } from "@/data/aquiraz";
 import { getArticles, getFotos } from "@/lib/storage";
 
@@ -30,6 +31,7 @@ export default async function Home() {
       <main id="conteudo" className="relative z-10">
         <Hero />
         <Destinos />
+        <SecaoComercioLocal />
         <GaleriaFotos fotos={fotos} />
         <SecaoMapa />
         <NumerosOficiais />
@@ -64,6 +66,9 @@ function Cabecalho() {
         <nav aria-label="Principal" className="hidden items-center gap-6 md:flex">
           <Link href="#destinos" className="text-sm font-medium text-tinta-2 hover:text-esmeralda transition-colors">
             Praias
+          </Link>
+          <Link href="#comercio-local" className="text-sm font-medium text-tinta-2 hover:text-esmeralda transition-colors">
+            Comércio Local
           </Link>
           <Link href="#galeria" className="text-sm font-medium text-tinta-2 hover:text-esmeralda transition-colors">
             Fotos

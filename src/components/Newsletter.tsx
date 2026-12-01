@@ -7,13 +7,18 @@ export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "enviando" | "sucesso">("idle");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !email.includes("@")) return;
     setStatus("enviando");
-    setTimeout(() => {
-      setStatus("sucesso");
-    }, 600);
+    try {
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, origem: "newsletter-visiteaquiraz" }),
+      });
+    } catch {}
+    setStatus("sucesso");
   }
 
   return (
