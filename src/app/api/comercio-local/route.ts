@@ -34,6 +34,7 @@ const IGNORED_PUBLIC_DIRS = new Set([
   "js",
   "data",
   "vitrine",
+  "exemplos",
   "cenario",
   "leaflet",
   "speedtest",

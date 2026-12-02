@@ -3,6 +3,7 @@ import dynamicImport from "next/dynamic";
 import Hero from "@/components/Hero";
 import Revelar from "@/components/Revelar";
 import GaleriaFotos from "@/components/GaleriaFotos";
+import FaixaFotosRolando from "@/components/FaixaFotosRolando";
 import UltimosArtigos from "@/components/UltimosArtigos";
 import NumerosOficiais from "@/components/NumerosOficiais";
 import CalculadoraViagemAquiraz from "@/components/CalculadoraViagemAquiraz";
@@ -10,6 +11,7 @@ import Clima from "@/components/Clima";
 import Newsletter from "@/components/Newsletter";
 import SecaoComercioLocal from "@/components/SecaoComercioLocal";
 import { DESTINOS, EXPERIENCIAS, PRATICO } from "@/data/aquiraz";
+import { FOTOS_EXEMPLO } from "@/data/fotosExemplo";
 import { getArticles, getFotos } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -22,19 +24,34 @@ const MapaAquiraz = dynamicImport(() => import("@/components/MapaAquiraz"), {
 });
 
 export default async function Home() {
-  const [fotos, artigos] = await Promise.all([getFotos(), getArticles(true)]);
+  const [fotosR2, artigos] = await Promise.all([getFotos(), getArticles(true)]);
+  const fotos = fotosR2.length > 0 ? fotosR2 : FOTOS_EXEMPLO;
 
   return (
     <>
       <Cabecalho />
 
       <main id="conteudo" className="relative z-10">
-        <Hero />
+        <Hero fotos={fotos} />
         <Destinos />
+        <FaixaFotosRolando
+          fotos={fotos}
+          olho="Litoral de Aquiraz"
+          titulo="Praias e dunas do Porto das Dunas ao Batoque"
+          direcao="esquerda"
+          duracaoSegundos={40}
+        />
         <SecaoComercioLocal />
         <GaleriaFotos fotos={fotos} />
         <SecaoMapa />
         <NumerosOficiais />
+        <FaixaFotosRolando
+          fotos={[...fotos].reverse()}
+          olho="Dia a dia na costa"
+          titulo="Gastronomia, jangadas e fins de tarde na praia"
+          direcao="direita"
+          duracaoSegundos={46}
+        />
         <SecaoExperiencias />
         <Clima />
         <CalculadoraViagemAquiraz />
@@ -264,7 +281,8 @@ function Rodape() {
         </p>
         <p>
           Desenvolvido por <strong className="text-tinta">Allan Candido</strong> · Primeira Capital do Ceará ·{" "}
-          <Link href="/blog" className="underline hover:text-esmeralda">Blog</Link>
+          <Link href="/blog" className="underline hover:text-esmeralda">Blog</Link> ·{" "}
+          <Link href="/admin" className="underline hover:text-esmeralda">Painel Admin</Link>
         </p>
       </div>
     </footer>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LOCAIS_AQUIRAZ, type ArtigoBlog, type FotoGaleria } from "@/lib/storage";
+import CaptacaoTurismoPanel from "@/components/admin/CaptacaoTurismoPanel";
 
 interface PautaItem {
   slugBase: string;
@@ -18,7 +19,7 @@ interface Props {
   pautas: PautaItem[];
 }
 
-type Aba = "fotos" | "blog" | "cron";
+type Aba = "fotos" | "blog" | "cron" | "captacao";
 
 async function otimizarImagemParaWebP(file: File, maxDim = 1920): Promise<File> {
   if (!file.type.startsWith("image/") || file.type === "image/webp") {
@@ -541,6 +542,18 @@ export default function AdminPainel({
             }`}
           >
             Artigos Automáticos (Cron)
+          </button>
+          <button
+            type="button"
+            onClick={() => setAba("captacao")}
+            aria-pressed={aba === "captacao"}
+            className={`min-h-11 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+              aba === "captacao"
+                ? "bg-esmeralda text-renda"
+                : "border border-duna-3 bg-duna-2/60 text-tinta-2 hover:border-esmeralda"
+            }`}
+          >
+            🎯 Captação Turismo (WhatsApp)
           </button>
         </nav>
 
@@ -1089,6 +1102,8 @@ export default function AdminPainel({
           </div>
         )}
       </dialog>
+
+      {aba === "captacao" && <CaptacaoTurismoPanel />}
     </div>
   );
 }

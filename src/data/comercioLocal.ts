@@ -19,18 +19,18 @@ export interface ComercioLocalItem {
 
 export const COMERCIOS_LOCAIS_INICIAIS: ComercioLocalItem[] = [
   {
-    id: "economize",
-    slug: "economize",
-    nome: "Economize Moto Peças",
+    id: "aquirazmotos",
+    slug: "aquirazmotos",
+    nome: "Aquiraz Motos Store",
     tipo: "Comércio Local",
-    categoria: "Moto Peças e Acessórios",
-    cidade: "Cascavel, Pindoretama e Beberibe · CE",
+    categoria: "Peças, Pneus e Oficina",
+    cidade: "Av. Torres de Melo, 294 · Aquiraz/CE",
     descricao:
-      "Capacetes ASX, viseiras camaleão, pneus, troca de óleo e peças com atendimento rápido no balcão nas três unidades do litoral leste.",
-    siteUrl: "https://allancandido.com/economize",
-    imagemUrl: "/vitrine/economize.webp",
-    whatsapp: "5585994222029",
-    instagram: "economizemotopecas",
+      "Desde 2005 em Aquiraz: peças, oficina especializada, pneus Michelin, Pirelli e Levorin, capacetes LS2, TEXX e ASX em até 10x sem juros.",
+    siteUrl: "/aquirazmotos",
+    imagemUrl: "/vitrine/aquiraz-motos-store.png",
+    whatsapp: "5585985775131",
+    instagram: "aquiraz_motos",
     origemPortal: "visiteaquiraz.com.br",
     verificado: true,
   },

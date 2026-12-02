@@ -1,4 +1,6 @@
 import Revelar from "@/components/Revelar";
+import HeroFotoSlideshow from "@/components/HeroFotoSlideshow";
+import type { FotoGaleria } from "@/lib/storage";
 
 const POLOS_COSTA = [
   { nome: "Porto das Dunas", tag: "Dunas & Resorts", km: "0 km" },
@@ -8,73 +10,201 @@ const POLOS_COSTA = [
   { nome: "Resex do Batoque", tag: "Dunas Virgens", km: "36 km" },
 ];
 
-export default function Hero() {
+export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
+  const temFotos = fotos.length > 0;
+
   return (
-    <section className="relative overflow-hidden border-b border-duna-3 bg-duna pt-8 pb-14 sm:pt-12 sm:pb-18">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+    <section
+      className={`relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-b border-duna-3 py-12 sm:py-16 ${
+        temFotos ? "bg-[#06181c]" : "bg-duna"
+      }`}
+    >
+      <HeroFotoSlideshow fotos={fotos} />
+
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
         <Revelar>
-          <div className="grid gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:items-center">
-            {/* Coluna Editorial Principal */}
-            <div>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            {/* Coluna Editorial Principal Flutuante */}
+            <div
+              className={
+                temFotos
+                  ? "rounded-2xl border border-white/15 bg-black/30 p-6 backdrop-blur-md sm:p-8 shadow-2xl"
+                  : ""
+              }
+            >
               <div className="flex flex-wrap items-center gap-3">
-                <span className="olho">Litoral Leste do Ceará</span>
-                <span className="h-3 w-px bg-duna-3" aria-hidden="true" />
-                <span className="olho-sol">Primeira Capital (1699)</span>
+                <span
+                  className={
+                    temFotos
+                      ? "rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-200"
+                      : "olho"
+                  }
+                >
+                  Litoral Leste do Ceará
+                </span>
+                <span
+                  className={
+                    temFotos
+                      ? "rounded-full border border-amber-300/40 bg-amber-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-200"
+                      : "olho-sol"
+                  }
+                >
+                  Primeira Capital (1699)
+                </span>
               </div>
 
-              <h1 className="display mt-4 max-w-[18ch] text-tinta">
+              <h1
+                className={`display mt-4 max-w-[18ch] ${
+                  temFotos ? "text-white drop-shadow-sm" : "text-tinta"
+                }`}
+              >
                 Dunas móveis, mar esmeralda e a terra onde o{" "}
-                <em className="not-italic text-esmeralda">Ceará começou</em>.
+                <em
+                  className={`not-italic ${
+                    temFotos ? "text-emerald-300" : "text-esmeralda"
+                  }`}
+                >
+                  Ceará começou
+                </em>
+                .
               </h1>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-tinta-2 sm:text-lg">
-                A 25 minutos de Fortaleza, Aquiraz combina a infraestrutura de resorts e lazer
-                do Porto das Dunas com a preservação secular da renda de bilro na Prainha,
-                as águas calmas do Presídio e o berço colonial da capitania.
+              <p
+                className={`mt-4 max-w-xl text-base leading-relaxed sm:text-lg ${
+                  temFotos ? "text-white/90" : "text-tinta-2"
+                }`}
+              >
+                A 25 minutos de Fortaleza, Aquiraz reúne os resorts do Porto das Dunas,
+                as rendeiras da Prainha, as águas calmas do Presídio e o centro histórico de 1699.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href="#destinos" className="btn-esmeralda">
+                <a href="#destinos" className="btn-esmeralda shadow-lg">
                   Explorar as Praias
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 9l-7 7-7-7"
+                    />
                   </svg>
                 </a>
-                <a href="#mapa" className="btn-secundario">
+                <a
+                  href="#mapa"
+                  className={
+                    temFotos
+                      ? "inline-flex min-h-11 items-center rounded-md border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                      : "btn-secundario"
+                  }
+                >
                   Ver Mapa de Acesso
                 </a>
-                <a href="#calculadora" className="btn-secundario">
+                <a
+                  href="#calculadora"
+                  className={
+                    temFotos
+                      ? "inline-flex min-h-11 items-center rounded-md border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                      : "btn-secundario"
+                  }
+                >
                   Calcular Custos
                 </a>
               </div>
 
-              <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-duna-3 pt-5">
+              <dl
+                className={`mt-7 grid grid-cols-3 gap-4 border-t pt-5 ${
+                  temFotos ? "border-white/20" : "border-duna-3"
+                }`}
+              >
                 <div>
-                  <dt className="text-xs uppercase tracking-wider text-tinta-3">Litoral</dt>
-                  <dd className="font-serif text-2xl font-bold text-tinta sm:text-3xl">
+                  <dt
+                    className={`text-xs uppercase tracking-wider ${
+                      temFotos ? "text-white/70" : "text-tinta-3"
+                    }`}
+                  >
+                    Litoral
+                  </dt>
+                  <dd
+                    className={`font-serif text-2xl font-bold sm:text-3xl ${
+                      temFotos ? "text-white" : "text-tinta"
+                    }`}
+                  >
                     36 km
-                    <span className="mt-0.5 block font-sans text-xs font-normal text-tinta-3">praias contínuas</span>
+                    <span
+                      className={`mt-0.5 block font-sans text-xs font-normal ${
+                        temFotos ? "text-white/70" : "text-tinta-3"
+                      }`}
+                    >
+                      praias contínuas
+                    </span>
                   </dd>
                 </div>
-                <div className="border-l border-duna-3 pl-4">
-                  <dt className="text-xs uppercase tracking-wider text-tinta-3">Sol</dt>
-                  <dd className="font-serif text-2xl font-bold text-sol-esc sm:text-3xl">
+                <div
+                  className={`border-l pl-4 ${
+                    temFotos ? "border-white/20" : "border-duna-3"
+                  }`}
+                >
+                  <dt
+                    className={`text-xs uppercase tracking-wider ${
+                      temFotos ? "text-white/70" : "text-tinta-3"
+                    }`}
+                  >
+                    Sol
+                  </dt>
+                  <dd
+                    className={`font-serif text-2xl font-bold sm:text-3xl ${
+                      temFotos ? "text-amber-300" : "text-sol-esc"
+                    }`}
+                  >
                     300+
-                    <span className="mt-0.5 block font-sans text-xs font-normal text-tinta-3">dias/ano</span>
+                    <span
+                      className={`mt-0.5 block font-sans text-xs font-normal ${
+                        temFotos ? "text-white/70" : "text-tinta-3"
+                      }`}
+                    >
+                      dias/ano
+                    </span>
                   </dd>
                 </div>
-                <div className="border-l border-duna-3 pl-4">
-                  <dt className="text-xs uppercase tracking-wider text-tinta-3">Distância</dt>
-                  <dd className="font-serif text-2xl font-bold text-esmeralda sm:text-3xl">
+                <div
+                  className={`border-l pl-4 ${
+                    temFotos ? "border-white/20" : "border-duna-3"
+                  }`}
+                >
+                  <dt
+                    className={`text-xs uppercase tracking-wider ${
+                      temFotos ? "text-white/70" : "text-tinta-3"
+                    }`}
+                  >
+                    Distância
+                  </dt>
+                  <dd
+                    className={`font-serif text-2xl font-bold sm:text-3xl ${
+                      temFotos ? "text-emerald-300" : "text-esmeralda"
+                    }`}
+                  >
                     22 km
-                    <span className="mt-0.5 block font-sans text-xs font-normal text-tinta-3">de Fortaleza</span>
+                    <span
+                      className={`mt-0.5 block font-sans text-xs font-normal ${
+                        temFotos ? "text-white/70" : "text-tinta-3"
+                      }`}
+                    >
+                      de Fortaleza
+                    </span>
                   </dd>
                 </div>
               </dl>
             </div>
 
-            {/* Coluna Direita: Carta Costeira Interativa + Emblema 3D */}
-            <aside className="rounded-xl border border-duna-3 bg-renda p-5 sm:p-6 shadow-xs">
+            {/* Coluna Direita: Card Flutuante Carta Náutica */}
+            <aside className="rounded-2xl border border-white/40 bg-white/90 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between gap-3 border-b border-duna-2 pb-4">
                 <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,10 +231,10 @@ export default function Hero() {
               </div>
 
               {/* Traço vetorial animado da costa leste */}
-              <div className="relative my-4 overflow-hidden rounded-lg border border-duna-2 bg-duna p-3">
+              <div className="relative my-4 overflow-hidden rounded-lg border border-duna-2 bg-duna/80 p-3">
                 <svg
                   viewBox="0 0 360 150"
-                  className="h-36 w-full"
+                  className="h-32 w-full"
                   role="img"
                   aria-label="Mapa esquemático dos cinco trechos litorâneos de Aquiraz, de Porto das Dunas ao Batoque"
                 >
@@ -114,12 +244,10 @@ export default function Hero() {
                       <stop offset="100%" stopColor="#d98218" stopOpacity="0.06" />
                     </linearGradient>
                   </defs>
-                  {/* Faixa Atlântico */}
                   <path
                     d="M0,0 L360,0 L360,150 C250,115 160,82 58,28 L20,0 Z"
                     fill="url(#mar-grad)"
                   />
-                  {/* Linha costeira animada na entrada */}
                   <path
                     d="M36,24 C105,52 162,74 214,92 C258,107 298,118 332,126"
                     fill="none"
@@ -128,7 +256,6 @@ export default function Hero() {
                     strokeLinecap="round"
                     className="traco-costa-svg"
                   />
-                  {/* Pontos geográficos proporcionais NW -> SE */}
                   <g fill="#0a7e82" stroke="#ffffff" strokeWidth="2">
                     <circle cx="44" cy="28" r="5.5" />
                     <circle cx="116" cy="56" r="5" />
@@ -151,7 +278,7 @@ export default function Hero() {
                   <li key={polo.nome}>
                     <a
                       href="#destinos"
-                      className="flex items-center justify-between rounded-md border border-duna-2 bg-duna/60 px-3 py-2 text-xs transition-colors hover:border-esmeralda/50 hover:bg-esmeralda-claro/40"
+                      className="flex items-center justify-between rounded-md border border-duna-2 bg-duna/70 px-3 py-2 text-xs transition-colors hover:border-esmeralda/50 hover:bg-esmeralda-claro/40"
                     >
                       <span className="flex items-center gap-2 font-semibold text-tinta">
                         <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-esmeralda text-[10px] font-bold text-renda">
