@@ -281,6 +281,24 @@ Posso te mandar o link para você ver como fica?`;
                   </span>
                 )}
 
+                <a
+                  href={`https://www.google.com/search?q=${encodeURIComponent(`${emp.nome.replace(/^\d{2}\.\d{3}\.\d{3}\s+/, "")} Aquiraz CE`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border border-duna-3 bg-white px-3 py-2 text-xs font-semibold text-tinta hover:border-esmeralda"
+                >
+                  🔍 Google
+                </a>
+
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${emp.nome.replace(/^\d{2}\.\d{3}\.\d{3}\s+/, "")} Aquiraz CE`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border border-duna-3 bg-white px-3 py-2 text-xs font-semibold text-tinta hover:border-esmeralda"
+                >
+                  📍 Maps
+                </a>
+
                 <button
                   type="button"
                   onClick={() => {

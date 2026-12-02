@@ -140,7 +140,7 @@ export async function GET(req: NextRequest) {
     const url = new URL(`${API_BASE}/empresas`);
     url.searchParams.set("municipio", "Aquiraz");
     url.searchParams.set("uf", "CE");
-    url.searchParams.set("limit", "100");
+    url.searchParams.set("limit", "1000");
 
     const res = await fetch(url.toString(), { headers, cache: "no-store" });
     if (res.ok) {
