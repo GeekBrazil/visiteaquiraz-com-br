@@ -23,6 +23,9 @@ const DESCRICAO =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  verification: {
+    google: "g-7kErvg2y_bg8a_65640FBK4eroSZ7G51nMa3asK2c",
+  },
   title: {
     default: TITULO,
     template: "%s · Visite Aquiraz",
