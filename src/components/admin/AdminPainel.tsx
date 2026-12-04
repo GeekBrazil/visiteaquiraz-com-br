@@ -74,6 +74,7 @@ export default function AdminPainel({
   const [tituloFoto, setTituloFoto] = useState("");
   const [legendaFoto, setLegendaFoto] = useState("");
   const [destaqueFoto, setDestaqueFoto] = useState(false);
+  const [is360Foto, setIs360Foto] = useState(false);
   const [otimizarWebp, setOtimizarWebp] = useState(true);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -203,6 +204,7 @@ export default function AdminPainel({
       form.append("titulo", tituloFoto);
       form.append("legenda", legendaFoto);
       form.append("destaque", String(destaqueFoto));
+      form.append("is360", String(is360Foto));
 
       for (const file of arquivos) {
         const finalFile = otimizarWebp ? await otimizarImagemParaWebP(file) : file;
@@ -660,6 +662,15 @@ export default function AdminPainel({
                       className="h-4 w-4 accent-esmeralda"
                     />
                     Priorizar como capa automática do blog
+                  </label>
+                  <label className="inline-flex items-center gap-2 text-sm text-tinta">
+                    <input
+                      type="checkbox"
+                      checked={is360Foto}
+                      onChange={(e) => setIs360Foto(e.target.checked)}
+                      className="h-4 w-4 accent-esmeralda"
+                    />
+                    Foto 360° (equiretangular)
                   </label>
                 </div>
 

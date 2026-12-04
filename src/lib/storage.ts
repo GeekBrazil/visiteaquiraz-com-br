@@ -16,6 +16,7 @@ export interface FotoGaleria {
   localSlug: string;
   localNome: string;
   destaque: boolean;
+  is360?: boolean;
   createdAt: string;
 }
 

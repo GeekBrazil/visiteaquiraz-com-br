@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
     const tituloBase = String(form.get("titulo") || "").trim();
     const legenda = String(form.get("legenda") || "").trim();
     const destaque = String(form.get("destaque") || "false") === "true";
+    const is360 = String(form.get("is360") || "false") === "true";
 
     const criadas: FotoGaleria[] = [];
 
@@ -97,6 +98,7 @@ export async function POST(req: NextRequest) {
         localSlug,
         localNome,
         destaque,
+        is360: is360 || /360/i.test(file.name),
         createdAt: new Date().toISOString(),
       };
 
