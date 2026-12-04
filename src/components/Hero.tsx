@@ -25,14 +25,8 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
           <Revelar>
             <div className="max-w-2xl">
-            {/* Coluna Editorial Principal Flutuante */}
-            <div
-              className={
-                temFotos
-                  ? "rounded-2xl border border-white/15 bg-black/30 p-6 backdrop-blur-md sm:p-8 shadow-2xl"
-                  : ""
-              }
-            >
+            {/* Coluna Editorial Principal */}
+            <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span
                   className={
@@ -55,17 +49,17 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
               </div>
 
               <h1
-                className={`display mt-4 max-w-[18ch] ${
-                  temFotos ? "text-white drop-shadow-sm" : "text-tinta"
+                className={`display mt-4 max-w-[22ch] ${
+                  temFotos ? "text-white drop-shadow-md" : "text-tinta"
                 }`}
               >
-                Dunas móveis, mar esmeralda e a terra onde o{" "}
+                Muito além do Beach Park: 36 km de praias, dunas e a história de onde o{" "}
                 <em
                   className={`not-italic ${
                     temFotos ? "text-emerald-300" : "text-esmeralda"
                   }`}
                 >
-                  Ceará começou
+                  Ceará nasceu
                 </em>
                 .
               </h1>
