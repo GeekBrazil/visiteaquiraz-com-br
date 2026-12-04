@@ -14,16 +14,17 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
   const temFotos = fotos.length > 0;
 
   return (
-    <section
-      className={`relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-b border-duna-3 py-12 sm:py-16 ${
-        temFotos ? "bg-[#06181c]" : "bg-duna"
-      }`}
-    >
-      <HeroFotoSlideshow fotos={fotos} />
+    <>
+      <section
+        className={`relative flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden border-b border-duna-3 py-12 sm:py-16 ${
+          temFotos ? "bg-[#06181c]" : "bg-duna"
+        }`}
+      >
+        <HeroFotoSlideshow fotos={fotos} />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
-        <Revelar>
-          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
+          <Revelar>
+            <div className="max-w-2xl">
             {/* Coluna Editorial Principal Flutuante */}
             <div
               className={
@@ -71,11 +72,10 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
 
               <p
                 className={`mt-4 max-w-xl text-base leading-relaxed sm:text-lg ${
-                  temFotos ? "text-white/90" : "text-tinta-2"
+                  temFotos ? "text-white/95 font-medium" : "text-tinta-2 font-medium"
                 }`}
               >
-                A 25 minutos de Fortaleza, Aquiraz reúne os resorts do Porto das Dunas,
-                as rendeiras da Prainha, as águas calmas do Presídio e o centro histórico de 1699.
+                Muito além do Beach Park: 36 km de praias, dunas e a história de onde o Ceará nasceu.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -203,8 +203,15 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
               </dl>
             </div>
 
-            {/* Coluna Direita: Card Flutuante Carta Náutica */}
-            <aside className="rounded-2xl border border-white/40 bg-white/90 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+          </div>
+        </Revelar>
+      </div>
+    </section>
+
+      <section aria-label="Rota dos 36 km de Litoral" className="border-b border-duna-3 bg-duna py-10">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          {/* Card Flutuante Carta Náutica movido do Hero */}
+          <aside className="rounded-2xl border border-duna-3 bg-white p-5 sm:p-6 shadow-sm">
               <div className="flex items-center justify-between gap-3 border-b border-duna-2 pb-4">
                 <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -294,9 +301,8 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                 ))}
               </ol>
             </aside>
-          </div>
-        </Revelar>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

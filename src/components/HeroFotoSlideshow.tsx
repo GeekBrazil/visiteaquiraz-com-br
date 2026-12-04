@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { FotoGaleria } from "@/lib/storage";
+import Photo360Viewer from "@/components/Photo360Viewer";
 
 export default function HeroFotoSlideshow({ fotos }: { fotos: FotoGaleria[] }) {
   const [idx, setIdx] = useState(0);
@@ -23,6 +24,14 @@ export default function HeroFotoSlideshow({ fotos }: { fotos: FotoGaleria[] }) {
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {fotos.map((foto, i) => {
           const ativo = i === idx % fotos.length;
+          const eh360 = Boolean(foto.is360 || /360/i.test(foto.url));
+          if (ativo && eh360) {
+            return (
+              <div key={foto.id} className="pointer-events-auto absolute inset-0 h-full w-full">
+                <Photo360Viewer src={foto.url} alt={foto.titulo || foto.localNome} />
+              </div>
+            );
+          }
           return (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img

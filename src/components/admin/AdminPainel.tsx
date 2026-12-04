@@ -248,6 +248,18 @@ export default function AdminPainel({
     }
   }
 
+  async function toggle360Foto(foto: FotoGaleria) {
+    const res = await fetch("/api/admin/fotos", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: foto.id, is360: !foto.is360 }),
+    });
+    if (res.ok) {
+      await recarregarDados();
+      flash("ok", `Foto "${foto.titulo}" ${!foto.is360 ? "marcada como 360°" : "desmarcada de 360°"}.`);
+    }
+  }
+
   async function confirmarExclusao() {
     if (!confirmTarget) return;
     const { kind, id } = confirmTarget;
@@ -745,6 +757,17 @@ export default function AdminPainel({
                           }`}
                         >
                           {f.destaque ? "★ Destaque" : "Destacar"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggle360Foto(f)}
+                          className={`rounded border px-2.5 py-1 text-xs font-semibold ${
+                            f.is360
+                              ? "border-esmeralda bg-esmeralda/15 text-esmeralda"
+                              : "border-duna-3 bg-duna text-tinta-2"
+                          }`}
+                        >
+                          {f.is360 ? "360° Ativo" : "Marcar 360°"}
                         </button>
                         <button
                           type="button"
