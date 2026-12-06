@@ -722,7 +722,7 @@ export default function AdminPainel({
                             loading="lazy"
                             className="h-full w-full object-cover"
                           />
-                          <span className="absolute bottom-2 left-2 rounded bg-tinta/85 px-2 py-0.5 text-[11px] font-semibold text-renda">
+                          <span className="absolute bottom-2 left-2 rounded bg-tinta/85 px-2 py-0.5 text-[13px] font-semibold text-renda">
                             {f.localNome}
                           </span>
                         </div>
@@ -954,7 +954,7 @@ export default function AdminPainel({
                       key={a.id}
                       className="rounded-lg border border-duna-3 bg-duna-2/30 p-4"
                     >
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <div className="flex items-center justify-between gap-2 text-[13px]">
                         <span className="font-bold uppercase tracking-wider text-sol-esc">
                           {a.category}
                         </span>

@@ -155,7 +155,7 @@ export default function GaleriaFotos({ fotos }: Props) {
                         decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute bottom-3 left-3 rounded bg-tinta/85 px-2.5 py-1 text-[11px] font-semibold text-renda">
+                      <span className="absolute bottom-3 left-3 rounded bg-tinta/85 px-2.5 py-1 text-[13px] font-semibold text-renda">
                         {foto.localNome}
                       </span>
                     </div>
@@ -188,7 +188,7 @@ export default function GaleriaFotos({ fotos }: Props) {
           <div className="flex flex-col">
             <div className="flex items-center justify-between gap-4 border-b border-duna-3 px-5 py-3.5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-esmeralda">
+                <p className="text-[13px] font-bold uppercase tracking-wider text-esmeralda">
                   {fotoAtiva.localNome}
                 </p>
                 <h3 id="lightbox-titulo" className="font-serif text-lg font-bold text-tinta">

@@ -84,7 +84,7 @@ export default async function ArtigoPage({
 
       <main className="mx-auto max-w-3xl px-6 py-12 sm:py-16 lg:px-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-sol/30 bg-sol-claro px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sol-esc">
+          <span className="rounded-full border border-sol/30 bg-sol-claro px-3 py-1 text-[13px] font-bold uppercase tracking-wider text-sol-esc">
             {artigo.category}
           </span>
           <time dateTime={artigo.publishedAt} className="text-xs text-tinta-3">

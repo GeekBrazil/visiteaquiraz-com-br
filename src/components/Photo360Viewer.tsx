@@ -157,9 +157,10 @@ export default function Photo360Viewer({ src, alt = "Foto 360 graus", className 
           Não foi possível carregar a imagem 360°.
         </div>
       )}
-      <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 backdrop-blur-sm border border-white/20 px-3 py-1 text-[11px] font-bold text-white tracking-wide">
+      <div className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/65 backdrop-blur-sm border border-white/20 px-3 py-1 text-[13px] font-bold text-white tracking-wide">
         360° INTERATIVO · ARRASTE PARA GIRAR
       </div>
     </div>
   );
 }
+

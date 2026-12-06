@@ -35,7 +35,7 @@ async function enviarRoteiroAquiraz(para: string, nome: string) {
       <h2 style="margin-top:0;color:#065f46;">Olá, ${nome}</h2>
       <p>${corpo}</p>
       <p style="margin:20px 0;"><a href="${linkFinal}" style="background:#065f46;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">${labelBotao}</a></p>
-      <p style="font-size:12px;color:#6b7280;margin-top:24px;">Link direto: ${linkFinal}</p>
+      <p style="font-size:14px;color:#6b7280;margin-top:24px;">Link direto: ${linkFinal}</p>
     </div>
   `;
   const res = await fetch("https://api.resend.com/emails", {

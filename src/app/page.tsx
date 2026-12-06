@@ -137,7 +137,7 @@ function Destinos() {
             <Revelar key={d.slug} atraso={i * 60}>
               <article className="flex h-full flex-col justify-between rounded-lg border border-duna-3 bg-duna-2/50 p-6 transition-all hover:border-esmeralda/50 hover:bg-duna">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-sol-esc">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-sol-esc">
                     {d.chapeu}
                   </span>
                   <h3 className="t3 mt-2 text-tinta">{d.nome}</h3>
@@ -209,7 +209,7 @@ function SecaoExperiencias() {
             <Revelar key={exp.nome} atraso={i * 70}>
               <div className="h-full rounded-lg border border-duna-3 bg-duna-2/40 p-6 flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-esmeralda">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-esmeralda">
                     {exp.chapeu}
                   </span>
                   <h3 className="text-base font-bold text-tinta mt-2">{exp.nome}</h3>

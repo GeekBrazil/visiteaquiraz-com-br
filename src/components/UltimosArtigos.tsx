@@ -48,7 +48,7 @@ export default function UltimosArtigos({ artigos }: Props) {
                     </div>
                   )}
                   <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-sol-esc">
+                    <div className="flex items-center justify-between gap-2 text-[13px] font-bold uppercase tracking-wider text-sol-esc">
                       <span>{artigo.category}</span>
                       <time dateTime={artigo.publishedAt} className="text-tinta-3 font-normal">
                         {new Date(artigo.publishedAt).toLocaleDateString("pt-BR", {

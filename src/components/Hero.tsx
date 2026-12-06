@@ -31,7 +31,7 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                 <span
                   className={
                     temFotos
-                      ? "rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-200"
+                      ? "rounded-full border border-emerald-300/40 bg-emerald-500/20 px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-200"
                       : "olho"
                   }
                 >
@@ -40,7 +40,7 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                 <span
                   className={
                     temFotos
-                      ? "rounded-full border border-amber-300/40 bg-amber-500/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-200"
+                      ? "rounded-full border border-amber-300/40 bg-amber-500/20 px-3 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-amber-200"
                       : "olho-sol"
                   }
                 >
@@ -218,7 +218,7 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                     className="h-11 w-11 rounded-xl border border-duna-3 object-cover shrink-0 shadow-2xs"
                   />
                   <div>
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-esmeralda">
+                    <span className="block text-[13px] font-bold uppercase tracking-wider text-esmeralda">
                       Carta Náutica · Aquiraz
                     </span>
                     <strong className="font-serif text-base font-bold text-tinta">
@@ -226,7 +226,7 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                     </strong>
                   </div>
                 </div>
-                <span className="rounded-full bg-esmeralda-claro px-2.5 py-1 text-[11px] font-semibold text-esmeralda">
+                <span className="rounded-full bg-esmeralda-claro px-2.5 py-1 text-[13px] font-semibold text-esmeralda">
                   CE-025 / CE-040
                 </span>
               </div>
@@ -282,12 +282,12 @@ export default function Hero({ fotos = [] }: { fotos?: FotoGaleria[] }) {
                       className="flex items-center justify-between rounded-md border border-duna-2 bg-duna/70 px-3 py-2 text-xs transition-colors hover:border-esmeralda/50 hover:bg-esmeralda-claro/40"
                     >
                       <span className="flex items-center gap-2 font-semibold text-tinta">
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-esmeralda text-[10px] font-bold text-renda">
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-esmeralda text-[13px] font-bold text-renda">
                           {i + 1}
                         </span>
                         {polo.nome}
                       </span>
-                      <span className="text-[11px] text-tinta-3">
+                      <span className="text-[13px] text-tinta-3">
                         {polo.tag} &bull; {polo.km}
                       </span>
                     </a>

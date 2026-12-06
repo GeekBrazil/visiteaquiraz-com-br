@@ -141,7 +141,7 @@ export default function LeadMagnetModal() {
           <span aria-hidden="true" className="text-lg leading-none">&times;</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-esmeralda/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-esmeralda">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-esmeralda/10 px-3 py-1 text-[13px] font-bold uppercase tracking-wider text-esmeralda">
           <span>{cfg.badge}</span>
         </div>
 
@@ -185,9 +185,10 @@ export default function LeadMagnetModal() {
             />
             <input
               type="tel"
+              required
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="WhatsApp (opcional)"
+              placeholder="WhatsApp com DDD *"
               className="w-full rounded-md border border-duna-3 bg-duna-2 px-3.5 py-2.5 text-sm text-tinta placeholder:text-tinta-3 focus:border-esmeralda focus:outline-hidden"
             />
             {status === "error" && <p className="text-xs text-rose-600">{errMsg}</p>}

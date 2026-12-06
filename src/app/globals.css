@@ -1,4 +1,17 @@
 @import "tailwindcss";
+
+/* Escala Tipográfica Legível — Piso Mínimo 13px + Ampliação Proporcional */
+@theme inline {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+}
+
 @import "leaflet/dist/leaflet.css";
 
 /* ============================================================
@@ -115,7 +128,7 @@ body::before {
 /* Olho / Eyebrow */
 .olho {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -124,7 +137,7 @@ body::before {
 
 .olho-sol {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;

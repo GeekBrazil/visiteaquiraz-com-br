@@ -66,7 +66,7 @@ export default function FaixaFotosRolando({
                 className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3">
-                <span className="inline-block rounded-full bg-esmeralda/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                <span className="inline-block rounded-full bg-esmeralda/90 px-2 py-0.5 text-[13px] font-bold uppercase tracking-wider text-white">
                   {foto.localNome}
                 </span>
                 <p className="mt-1 truncate text-xs font-semibold text-white">

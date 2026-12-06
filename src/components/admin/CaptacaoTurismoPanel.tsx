@@ -236,14 +236,14 @@ Posso te mandar o link para você ver como fica?`;
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="inline-block rounded bg-duna-2 px-2 py-0.5 text-[11px] font-bold text-tinta">
+                  <span className="inline-block rounded bg-duna-2 px-2 py-0.5 text-[13px] font-bold text-tinta">
                     {emp.categoriaLabel}
                   </span>
                   <h3 className="mt-1.5 text-base font-bold text-tinta leading-snug">
                     {emp.nome}
                   </h3>
                 </div>
-                <span className="shrink-0 rounded-full border border-duna-3 px-2 py-0.5 text-[11px] font-semibold text-tinta-2">
+                <span className="shrink-0 rounded-full border border-duna-3 px-2 py-0.5 text-[13px] font-semibold text-tinta-2">
                   {emp.fonte}
                 </span>
               </div>

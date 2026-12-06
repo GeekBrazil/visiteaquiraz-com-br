@@ -88,7 +88,7 @@ export default async function BlogPage() {
                   )}
                   <div className="p-6">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-sol-esc">
+                      <span className="text-[13px] font-bold uppercase tracking-wider text-sol-esc">
                         {artigo.category}
                       </span>
                       <time dateTime={artigo.publishedAt} className="text-xs text-tinta-3">

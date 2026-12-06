@@ -110,11 +110,11 @@ export default function MapaAquiraz() {
 
         const partes = [
           `<strong style="font-size:14px;display:block;line-height:1.3;color:#142326">${escapar(lugar.nome)}</strong>`,
-          `<span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:${cor}">${escapar(lugar.tipo)}</span>`,
+          `<span style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:${cor}">${escapar(lugar.tipo)}</span>`,
         ];
         if (lugar.descricao) {
           partes.push(
-            `<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#3d5056">${escapar(lugar.descricao)}</p>`
+            `<p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#3d5056">${escapar(lugar.descricao)}</p>`
           );
         }
 
