@@ -43,7 +43,7 @@ export const COMERCIOS_LOCAIS_INICIAIS: ComercioLocalItem[] = [
     cidade: "Porto das Dunas · Aquiraz/CE",
     descricao:
       "Casa de temporada completa perto do Beach Park e da praia do Porto das Dunas, ideal para famílias e grupos com reserva direta.",
-    siteUrl: "https://jobpago.com.br/casarosa",
+    siteUrl: "/casarosa",
     imagemUrl: "/vitrine/casarosa.webp",
     whatsapp: "5585994505175",
     instagram: "casarosaportodasdunas",
