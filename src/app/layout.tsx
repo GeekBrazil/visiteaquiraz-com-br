@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
-import LeadMagnetModal from "@/components/LeadMagnetModal";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -143,7 +142,6 @@ export default function RootLayout({
           Ir para o conteúdo
         </a>
         {children}
-        <LeadMagnetModal />
         <Script src="/pwa.js" strategy="afterInteractive" />
         <Script src="https://allancandido.com/r.js" data-site="visiteaquiraz" strategy="afterInteractive" />
         <Script src="https://allancandido.com/chat/widget.js" data-site="visiteaquiraz" strategy="lazyOnload" />

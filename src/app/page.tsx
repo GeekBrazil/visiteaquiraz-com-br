@@ -282,7 +282,6 @@ function Rodape() {
         <p>
           Desenvolvido por <strong className="text-tinta">Allan Candido</strong> · Primeira Capital do Ceará ·{" "}
           <Link href="/blog" className="underline hover:text-esmeralda">Blog</Link> ·{" "}
-          <Link href="/admin" className="underline hover:text-esmeralda">Painel Admin</Link>
         </p>
       </div>
     </footer>

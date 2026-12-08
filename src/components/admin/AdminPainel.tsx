@@ -435,7 +435,7 @@ export default function AdminPainel({
                 </button>
               </div>
               <span id="admin-login-help" className="mt-1 block text-xs text-tinta-3">
-                Aceita ADMIN_PASSWORD ou ADMIN_SECRET configurado no Coolify.
+                Acesso restrito a administradores autorizados.
               </span>
               {loginError && (
                 <p id="admin-login-error" role="alert" className="mt-2 text-xs font-semibold text-red-700">
